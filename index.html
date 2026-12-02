@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UGSSL — সিসিটিভি টিম ডিরেক্টরি</title>
+    <title>UGSSL — সিসিটিভি টিম ও প্রজেক্ট অটো-কাউন্ট ডিরেক্টরি</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,7 +15,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Top Bar -->
+    <!-- Top Navigation -->
     <header class="bg-slate-900 text-white sticky top-0 z-30 border-b border-slate-800 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -25,13 +25,13 @@
                 </div>
                 <div>
                     <span class="font-bold text-base tracking-wide">UGSSL CCTV</span>
-                    <p class="text-[11px] text-slate-400 hidden sm:block">UG Security Services Ltd. — সিসিটিভি টিম অনলাইন আপডেট</p>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">প্রজেক্টভিত্তিক VSO ও অপারেটর অটো-কাউন্ট সিস্টেম</p>
                 </div>
             </div>
 
-            <button onclick="openMemberModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition flex items-center gap-2">
-                <i class="fa-solid fa-plus"></i>
-                <span>সিসিটিভি সদস্য যুক্ত / আপডেট</span>
+            <button onclick="openMemberModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition flex items-center gap-2 shadow-lg shadow-blue-600/20">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>সদস্য যুক্ত / আপডেট</span>
             </button>
         </div>
     </header>
@@ -39,55 +39,73 @@
     <!-- Main Content -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
-        <!-- CCTV Summary -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <!-- Overall Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-                <p class="text-xs text-slate-500">মোট সিসিটিভি সদস্য</p>
-                <p id="statTotalCctv" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                <p class="text-xs text-slate-500">মোট VSO / অপারেটর</p>
+                <p id="statTotalMembers" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
             </div>
             <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-                <p class="text-xs text-slate-500">সিসিটিভি যুক্ত প্রজেক্ট</p>
-                <p id="statActiveCctvProjects" class="text-2xl font-extrabold text-blue-600 mt-1">0</p>
+                <p class="text-xs text-slate-500">মোট VSO</p>
+                <p id="statTotalVso" class="text-2xl font-extrabold text-blue-600 mt-1">0</p>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm col-span-2 sm:col-span-1">
-                <p class="text-xs text-slate-500">মোট প্রজেক্ট তালিকা</p>
-                <p id="statTotalProjects" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                <p class="text-xs text-slate-500">মোট অপারেটর</p>
+                <p id="statTotalOperator" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                <p class="text-xs text-slate-500">জনবলযুক্ত প্রজেক্ট</p>
+                <p id="statCoveredProjects" class="text-2xl font-extrabold text-indigo-600 mt-1">0</p>
             </div>
         </div>
 
-        <!-- Search & Project Filter -->
+        <!-- Project Auto-Count Bar (Quick Click Filter) -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-building-shield text-blue-600"></i>
+                    প্রজেক্ট অনুযায়ী VSO / অপারেটর সংখ্যা (অটো কাউন্ট)
+                </h2>
+                <button onclick="selectProject('ALL')" class="text-xs font-semibold text-blue-600 hover:underline">
+                    সব প্রজেক্ট দেখুন
+                </button>
+            </div>
+            <div id="projectCountChips" class="flex flex-wrap gap-2"></div>
+        </section>
+
+        <!-- Search & Project Dropdown Filter -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3">
             <div class="relative flex-1">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                 <input
                     type="text"
                     id="searchInput"
-                    oninput="renderMembers()"
-                    placeholder="নাম, আইডি, ফোন নম্বর বা সিসিটিভি প্রজেক্ট খুঁজুন..."
+                    oninput="renderAll()"
+                    placeholder="নাম, পদবী, আইডি বা প্রজেক্ট নাম দিয়ে খুঁজুন..."
                     class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <select id="projectFilter" onchange="renderMembers()" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 md:w-80">
-                <option value="ALL">সকল সিসিটিভি প্রজেক্ট</option>
+            <select id="projectFilter" onchange="renderAll()" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 md:w-96">
+                <option value="ALL">সকল প্রজেক্ট</option>
             </select>
         </div>
 
-        <!-- CCTV Cards Grid -->
+        <!-- Members Cards Grid -->
         <div id="membersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
 
         <!-- Empty State -->
         <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
-            <p class="font-bold text-slate-800 text-base">কোনো সিসিটিভি সদস্য পাওয়া যায়নি</p>
-            <p class="text-xs text-slate-500">নতুন সদস্য যোগ করতে <strong>সিসিটিভি সদস্য যুক্ত / আপডেট</strong> বাটনে ক্লিক করুন।</p>
+            <p class="font-bold text-slate-800 text-base">কোনো সদস্য পাওয়া যায়নি</p>
+            <p class="text-xs text-slate-500">নতুন সদস্য যুক্ত করতে <strong>সদস্য যুক্ত / আপডেট</strong> বাটনে ক্লিক করুন।</p>
         </div>
     </main>
 
-    <!-- Add / Edit CCTV Member Modal -->
+    <!-- Add / Edit Member Modal -->
     <div id="memberModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-                <h3 id="modalTitle" class="font-bold text-base">সিসিটিভি সদস্য তথ্য</h3>
+                <h3 id="modalTitle" class="font-bold text-base">সিসিটিভি সদস্য যুক্ত করুন</h3>
                 <button onclick="closeMemberModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -97,35 +115,41 @@
                 <input type="hidden" id="editMemberId" />
                 <input type="hidden" id="currentPhotoData" />
 
-                <!-- Photo -->
+                <!-- Photo Upload & URL -->
                 <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                    <img id="photoPreview" src="" alt="CCTV Member Photo" class="w-16 h-16 rounded-2xl object-cover border border-slate-300 bg-white shrink-0" />
+                    <img id="photoPreview" src="" alt="Member Photo" class="w-16 h-16 rounded-2xl object-cover border border-slate-300 bg-white shrink-0" />
                     <div class="flex-1 space-y-2">
-                        <label class="block text-xs font-bold text-slate-700">ছবি (ফাইল বা লিংক)</label>
+                        <label class="block text-xs font-bold text-slate-700">ছবি (ফাইল বা ইমেজ লিংক)</label>
                         <input type="file" id="photoFileInput" accept="image/*" onchange="handlePhotoFile(event)" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
-                        <input type="url" id="photoUrlInput" oninput="handlePhotoUrl(event)" placeholder="ছবির URL (ঐচ্ছিক)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <input type="url" id="photoUrlInput" oninput="handlePhotoUrl(event)" placeholder="ছবির সরাসরি URL (ঐচ্ছিক)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">নাম *</label>
-                        <input type="text" id="memberName" required placeholder="সদস্যের নাম" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <input type="text" id="memberName" required placeholder="সদস্যের পূর্ণ নাম" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">আইডি (ID) *</label>
-                        <input type="text" id="memberStaffId" required placeholder="যেমন: CCTV-01" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <input type="text" id="memberStaffId" required placeholder="যেমন: VSO-101 বা OP-101" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">ফোন নম্বর *</label>
-                    <input type="tel" id="memberPhone" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">প্রজেক্ট *</label>
-                    <select id="memberProject" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">পদবী *</label>
+                        <select id="memberDesignation" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="VSO">VSO</option>
+                            <option value="CCTV Operator">CCTV Operator</option>
+                            <option value="Senior CCTV Operator">Senior CCTV Operator</option>
+                            <option value="Monitoring Coordinator">Monitoring Coordinator</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">প্রজেক্ট নেম *</label>
+                        <select id="memberProject" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                    </div>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
@@ -141,7 +165,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "ugssl_cctv_only_v1";
+        const STORAGE_KEY = "ugssl_cctv_autocount_v1";
 
         const projectList = [
             "United Enterprises & Co. Ltd. (UECL)",
@@ -178,25 +202,33 @@
             "Oil Carriers Ltd (OCL)"
         ];
 
-        function defaultAvatarSvg(name = "CCTV") {
-            const initials = encodeURIComponent(name.trim().slice(0, 2) || "CC");
+        function defaultAvatarSvg(name = "UG") {
+            const initials = encodeURIComponent(name.trim().slice(0, 2) || "UG");
             return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' rx='24' fill='%231e293b'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%2393c5fd' font-family='sans-serif' font-size='38' font-weight='700'>${initials}</text></svg>`;
         }
 
         const initialMembers = [
             {
-                id: "cctv-1",
+                id: "m-1",
                 name: "মো. রাকিবুল হাসান",
-                staffId: "CCTV-101",
-                phone: "01711000201",
+                designation: "VSO",
+                staffId: "VSO-201",
                 project: "United Enterprises & Co. Ltd. (UECL)",
                 photo: ""
             },
             {
-                id: "cctv-2",
+                id: "m-2",
                 name: "মো. সোহানুর রহমান",
-                staffId: "CCTV-102",
-                phone: "01811000202",
+                designation: "CCTV Operator",
+                staffId: "OP-202",
+                project: "United Enterprises & Co. Ltd. (UECL)",
+                photo: ""
+            },
+            {
+                id: "m-3",
+                name: "মো. মেহেদী হাসান",
+                designation: "VSO",
+                staffId: "VSO-203",
                 project: "United Power Generation and Distribution Co. Ltd. (UPGD)",
                 photo: ""
             }
@@ -222,18 +254,6 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
         }
 
-        function populateProjectDropdowns() {
-            const filterSelect = document.getElementById("projectFilter");
-            const formSelect = document.getElementById("memberProject");
-
-            filterSelect.innerHTML = `<option value="ALL">সকল সিসিটিভি প্রজেক্ট</option>` +
-                projectList.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
-
-            formSelect.innerHTML = projectList
-                .map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
-                .join("");
-        }
-
         function escapeHtml(str = "") {
             return String(str)
                 .replace(/&/g, "&")
@@ -243,21 +263,101 @@
                 .replace(/'/g, "'");
         }
 
-        function updateStats() {
-            document.getElementById("statTotalCctv").textContent = members.length;
-            document.getElementById("statActiveCctvProjects").textContent = new Set(members.map(m => m.project)).size;
-            document.getElementById("statTotalProjects").textContent = projectList.length;
+        function getProjectCountMap() {
+            const map = new Map();
+            projectList.forEach(p => map.set(p, 0));
+            members.forEach(m => {
+                map.set(m.project, (map.get(m.project) || 0) + 1);
+            });
+            return map;
+        }
+
+        function populateProjectDropdowns(selectedFilter = null) {
+            const countMap = getProjectCountMap();
+            const filterSelect = document.getElementById("projectFilter");
+            const formSelect = document.getElementById("memberProject");
+            const currentFilterVal = selectedFilter ?? filterSelect.value ?? "ALL";
+
+            filterSelect.innerHTML =
+                `<option value="ALL">সকল প্রজেক্ট (মোট: ${members.length})</option>` +
+                projectList.map(p => {
+                    const cnt = countMap.get(p) || 0;
+                    return `<option value="${escapeHtml(p)}">${escapeHtml(p)} (${cnt} জন)</option>`;
+                }).join("");
+
+            filterSelect.value = [...filterSelect.options].some(o => o.value === currentFilterVal)
+                ? currentFilterVal
+                : "ALL";
+
+            const currentFormVal = formSelect.value;
+            formSelect.innerHTML = projectList
+                .map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+                .join("");
+
+            if (currentFormVal && [...formSelect.options].some(o => o.value === currentFormVal)) {
+                formSelect.value = currentFormVal;
+            }
+        }
+
+        function renderProjectCountChips() {
+            const countMap = getProjectCountMap();
+            const activeFilter = document.getElementById("projectFilter").value;
+            const chipsContainer = document.getElementById("projectCountChips");
+
+            chipsContainer.innerHTML = projectList.map(p => {
+                const cnt = countMap.get(p) || 0;
+                const isSelected = activeFilter === p;
+                const activeClass = isSelected
+                    ? "bg-blue-600 text-white border-blue-600"
+                    : cnt > 0
+                        ? "bg-blue-50/70 text-slate-800 border-blue-200 hover:bg-blue-100/70"
+                        : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+
+                const badgeClass = isSelected
+                    ? "bg-white/20 text-white"
+                    : cnt > 0
+                        ? "bg-blue-600 text-white"
+                        : "bg-slate-200 text-slate-700";
+
+                return `
+                    <button
+                        type="button"
+                        onclick="selectProject('${escapeHtml(p)}')"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${activeClass}"
+                    >
+                        <span class="truncate max-w-[220px] sm:max-w-[260px]">${escapeHtml(p)}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${badgeClass}">${cnt}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectProject(projectName) {
+            document.getElementById("projectFilter").value = projectName;
+            renderAll();
+        }
+
+        function updateTopStats() {
+            const countMap = getProjectCountMap();
+            const total = members.length;
+            const vsoCount = members.filter(m => m.designation === "VSO").length;
+            const opCount = members.filter(m => m.designation !== "VSO").length;
+            const coveredProjects = [...countMap.values()].filter(c => c > 0).length;
+
+            document.getElementById("statTotalMembers").textContent = total;
+            document.getElementById("statTotalVso").textContent = vsoCount;
+            document.getElementById("statTotalOperator").textContent = opCount;
+            document.getElementById("statCoveredProjects").textContent = coveredProjects;
         }
 
         function renderMembers() {
-            updateStats();
-
+            const countMap = getProjectCountMap();
             const query = document.getElementById("searchInput").value.trim().toLowerCase();
             const projFilter = document.getElementById("projectFilter").value;
 
             const filtered = members.filter(m => {
                 const matchesProject = projFilter === "ALL" || m.project === projFilter;
-                const haystack = `${m.name} ${m.staffId} ${m.phone} ${m.project}`.toLowerCase();
+                const haystack = `${m.name} ${m.designation} ${m.staffId} ${m.project}`.toLowerCase();
                 const matchesQuery = !query || haystack.includes(query);
                 return matchesProject && matchesQuery;
             });
@@ -275,6 +375,7 @@
 
             grid.innerHTML = filtered.map(m => {
                 const imgSrc = m.photo && m.photo.trim() ? m.photo : defaultAvatarSvg(m.name);
+                const projTotal = countMap.get(m.project) || 0;
 
                 return `
                     <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between gap-4">
@@ -286,21 +387,22 @@
                                 class="w-16 h-16 rounded-2xl object-cover border border-slate-200 bg-slate-100 shrink-0"
                             />
                             <div class="min-w-0 flex-1">
-                                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 mb-1">CCTV</span>
+                                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 mb-1">
+                                    ${escapeHtml(m.designation)}
+                                </span>
                                 <h3 class="font-bold text-slate-900 text-base truncate">${escapeHtml(m.name)}</h3>
                                 <p class="text-xs font-semibold text-slate-500">ID: ${escapeHtml(m.staffId)}</p>
                             </div>
                         </div>
 
-                        <div class="space-y-2 text-xs bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-                            <div class="flex items-center gap-2 text-slate-700">
-                                <i class="fa-solid fa-phone text-emerald-600 w-4 shrink-0"></i>
-                                <a href="tel:${escapeHtml(m.phone)}" class="font-semibold hover:underline">${escapeHtml(m.phone)}</a>
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 flex items-center justify-between gap-2 text-xs">
+                            <div class="flex items-start gap-2 text-slate-700 min-w-0">
+                                <i class="fa-solid fa-building text-blue-600 mt-0.5 w-4 shrink-0"></i>
+                                <span class="font-semibold leading-snug">${escapeHtml(m.project)}</span>
                             </div>
-                            <div class="flex items-start gap-2 text-slate-700">
-                                <i class="fa-solid fa-video text-blue-600 mt-0.5 w-4 shrink-0"></i>
-                                <span class="font-medium leading-snug">${escapeHtml(m.project)}</span>
-                            </div>
+                            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px]">
+                                ${projTotal} জন
+                            </span>
                         </div>
 
                         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 text-xs">
@@ -316,23 +418,35 @@
             }).join("");
         }
 
+        function renderAll() {
+            updateTopStats();
+            populateProjectDropdowns();
+            renderProjectCountChips();
+            renderMembers();
+        }
+
         function openMemberModal(memberId = null) {
             const modal = document.getElementById("memberModal");
             modal.querySelector("form").reset();
 
             document.getElementById("editMemberId").value = "";
             document.getElementById("currentPhotoData").value = "";
-            document.getElementById("photoPreview").src = defaultAvatarSvg("CCTV");
+            document.getElementById("photoPreview").src = defaultAvatarSvg("UG");
+
+            const activeFilter = document.getElementById("projectFilter").value;
+            if (activeFilter && activeFilter !== "ALL") {
+                document.getElementById("memberProject").value = activeFilter;
+            }
 
             if (memberId) {
                 const found = members.find(m => m.id === memberId);
                 if (!found) return;
 
-                document.getElementById("modalTitle").textContent = "সিসিটিভি সদস্য আপডেট";
+                document.getElementById("modalTitle").textContent = "সদস্যের তথ্য আপডেট করুন";
                 document.getElementById("editMemberId").value = found.id;
                 document.getElementById("memberName").value = found.name;
+                document.getElementById("memberDesignation").value = found.designation || "VSO";
                 document.getElementById("memberStaffId").value = found.staffId;
-                document.getElementById("memberPhone").value = found.phone;
                 document.getElementById("memberProject").value = found.project;
                 document.getElementById("currentPhotoData").value = found.photo || "";
 
@@ -341,7 +455,7 @@
                 }
                 document.getElementById("photoPreview").src = found.photo || defaultAvatarSvg(found.name);
             } else {
-                document.getElementById("modalTitle").textContent = "নতুন সিসিটিভি সদস্য যুক্ত";
+                document.getElementById("modalTitle").textContent = "নতুন সদস্য যুক্ত করুন";
             }
 
             modal.classList.remove("hidden");
@@ -377,7 +491,7 @@
         function handlePhotoUrl(event) {
             const url = event.target.value.trim();
             document.getElementById("currentPhotoData").value = url;
-            const name = document.getElementById("memberName").value || "CCTV";
+            const name = document.getElementById("memberName").value || "UG";
             document.getElementById("photoPreview").src = url || defaultAvatarSvg(name);
         }
 
@@ -386,39 +500,38 @@
 
             const id = document.getElementById("editMemberId").value;
             const name = document.getElementById("memberName").value.trim();
+            const designation = document.getElementById("memberDesignation").value;
             const staffId = document.getElementById("memberStaffId").value.trim();
-            const phone = document.getElementById("memberPhone").value.trim();
             const project = document.getElementById("memberProject").value;
             const photo = document.getElementById("currentPhotoData").value.trim();
 
-            if (!name || !staffId || !phone || !project) return;
+            if (!name || !designation || !staffId || !project) return;
 
             if (id) {
-                members = members.map(m => m.id === id ? { ...m, name, staffId, phone, project, photo } : m);
+                members = members.map(m => m.id === id ? { ...m, name, designation, staffId, project, photo } : m);
             } else {
                 members.unshift({
-                    id: "cctv-" + Date.now(),
+                    id: "m-" + Date.now(),
                     name,
+                    designation,
                     staffId,
-                    phone,
                     project,
                     photo
                 });
             }
 
             persistMembers();
-            renderMembers();
+            renderAll();
             closeMemberModal();
         }
 
         function deleteMember(id) {
             members = members.filter(m => m.id !== id);
             persistMembers();
-            renderMembers();
+            renderAll();
         }
 
-        populateProjectDropdowns();
-        renderMembers();
+        renderAll();
     </script>
 </body>
 </html>
